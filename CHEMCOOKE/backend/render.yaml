@@ -1,0 +1,12 @@
+
+services:
+  - type: web
+    name: chemcooke-backend
+    env: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn APP.main:app --host 0.0.0.0 --port $PORT
+    autoDeploy: true
+    envVars:
+      - key: DEFAULT_OPENROUTER_MODEL
+        value: zhipuai/glm-4-5
